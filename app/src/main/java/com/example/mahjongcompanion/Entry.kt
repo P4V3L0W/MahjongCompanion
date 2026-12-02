@@ -62,7 +62,7 @@ private fun DescribeHand(hand: Hand, change: (Hand) -> Unit) = EntryGroup {
 }
 
 @Composable
-fun Entry(game: Game, round: Int, index: Int, mode: EntryMode, busy: Boolean, save: (Game) -> Unit) {
+fun Entry(game: Game, round: Int, index: Int, mode: EntryMode, save: (Game) -> Unit) {
     val context = LocalContext.current
     val events = game.rounds[round]
     val original = events.getOrNull(index)
@@ -232,5 +232,5 @@ fun Entry(game: Game, round: Int, index: Int, mode: EntryMode, busy: Boolean, sa
         }
         error = ""
         save(candidate)
-    }, enabled = draft != null && !busy) { Text(tr(R.string.book)) }
+    }, enabled = draft != null) { Text(tr(R.string.book)) }
 }
