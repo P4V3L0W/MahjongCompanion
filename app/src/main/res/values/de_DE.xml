@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Mahjong Companion</string>
     <string name="brand">血战到底 / CHENGDU MAHJONG</string>
     <string name="home">Mahjong am Tisch</string>
@@ -87,9 +87,12 @@
     <string name="never_cleared">Fehlfarbe nie abgebaut</string>
     <string name="violation">Fehlfarbe regelwidrig behalten</string>
     <string name="invalid_hand">Handmerkmale widersprechen sich.</string>
-    <string name="root_count">%1$d Wurzel(n)</string>
+    <plurals name="root_count">
+        <item quantity="one">%1$d Wurzel</item>
+        <item quantity="other">%1$d Wurzeln</item>
+    </plurals>
     <string name="entry_issue">Hand %1$d, Eintrag %2$d: %3$s</string>
-    <string name="round_not_closed">Hand %1$d wäre vor der nächsten Hand nicht beendet.</string>
+    <string name="round_not_closed" tools:ignore="PluralsCandidate">Hand %1$d wäre vor der nächsten Hand nicht beendet.</string>
     <string name="round_closed">Die Hand ist bereits beendet.</string>
     <string name="unknown_seat">Unbekannter Sitz</string>
     <string name="seat_inactive">%1$s ist nicht mehr aktiv.</string>
@@ -133,10 +136,10 @@
     <string name="last_tile_question">Letzter Stein der Mauer?</string>
     <string name="wall_prompt">Nach dem letzten Abwurf: Resthände aufdecken. Für jede Person eine Antwort wählen.</string>
     <string name="standing">Resthand</string>
-    <string name="best_hand">Beste mögliche Gewinnhand - %1$d Fan</string>
-    <string name="hand_fan_title">%1$s - %2$d Fan</string>
+    <string name="best_hand" tools:ignore="PluralsCandidate">Beste mögliche Gewinnhand - %1$d Fan</string>
+    <string name="hand_fan_title" tools:ignore="PluralsCandidate">%1$s - %2$d Fan</string>
     <string name="never_cleared_help">Trotz korrekter Abwürfe ist noch ein Stein der Fehlfarbe übrig. Du giltst als nicht gewinnbereit und bekommst keine Zusatzstrafe.</string>
-    <string name="violation_help">Du giltst als nicht gewinnbereit. Für den Regelbruch zieht die App dir %1$d Punkte ab. Andere Spieler erhalten davon nichts.</string>
+    <string name="violation_help" tools:ignore="PluralsCandidate">Du giltst als nicht gewinnbereit. Für den Regelbruch zieht die App dir %1$d Punkte ab. Andere Spieler erhalten davon nichts.</string>
     <string name="missing_suit_penalty">Strafabzug: Fehlfarbe regelwidrig behalten</string>
     <string name="deduction_details">%1$s: %2$s P\n%3$s</string>
     <string name="book">Buchen</string>

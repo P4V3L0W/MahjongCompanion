@@ -18,7 +18,7 @@ enum class Rest(val label: Int) { NOT_READY(R.string.not_ready), READY(R.string.
         return shape.fan + (if (pure) 2 else 0) + (if (hook) 1 else 0) + roots + extra
     }
     fun value(extra: Int = 0) = 1 shl fan(extra).coerceAtMost(3)
-    fun description() = listOfNotNull(Message(shape.label), Message(R.string.pure).takeIf { pure }, Message(R.string.hook).takeIf { hook }, Message(R.string.root_count, roots).takeIf { roots > 0 })
+    fun description() = listOfNotNull(Message(shape.label), Message(R.string.pure).takeIf { pure }, Message(R.string.hook).takeIf { hook }, Message.plural(R.plurals.root_count, roots, roots).takeIf { roots > 0 })
 }
 @Serializable data class Standing(val state: Rest, val hand: Hand = Hand())
 @Serializable sealed interface Event
@@ -26,7 +26,7 @@ enum class Rest(val label: Int) { NOT_READY(R.string.not_ready), READY(R.string.
 @Serializable data class Win(val payer: Int?, val winners: Map<Int, Hand>, val finish: Finish = Finish.NORMAL, val lastTile: Boolean = false): Event
 @Serializable data class Wall(val standing: Map<Int, Standing>): Event
 @Serializable data class Game(val names: List<String> = List(4){""}, val currency: String = "", val rate: String = "", val rounds: List<List<Event>> = listOf(emptyList()), val title: String = "", val emojis: List<String> = defaultEmojis, val createdAt: Long = 0) {
-    fun restartRound() = copy(rounds = rounds.dropLast(1) + listOf(emptyList<Event>()))
+    fun restartRound() = copy(rounds = rounds.dropLast(1) + listOf(emptyList()))
     fun edit(round: Int, index: Int, event: Event): Game {
         val changed = rounds.mapIndexed { number, events -> if (number != round) events else events.toMutableList().apply { if (index == size) add(event) else set(index,event) } }
         return copy(rounds = changed).also { it.replay() }
@@ -42,8 +42,11 @@ enum class Rest(val label: Int) { NOT_READY(R.string.not_ready), READY(R.string.
         }
     }
 }
-data class Message(val resource: Int, val args: List<Any> = emptyList()) {
-    constructor(resource: Int, vararg args: Any) : this(resource, args.toList())
+data class Message(val resource: Int, val args: List<Any>, val quantity: Int?) {
+    constructor(resource: Int, vararg args: Any) : this(resource, args.toList(), null)
+    companion object {
+        fun plural(resource: Int, quantity: Int, vararg args: Any) = Message(resource, args.toList(), quantity = quantity)
+    }
 }
 class RuleIssue(val text: Message) : IllegalArgumentException()
 private fun requireRule(condition: Boolean, resource: Int, vararg args: Any) {

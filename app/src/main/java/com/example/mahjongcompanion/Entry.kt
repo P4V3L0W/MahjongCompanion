@@ -8,7 +8,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Choices(title: String, options: List<String>, selected: Set<Int>, choose: (Int) -> Unit) {
     Text(title, style = MaterialTheme.typography.titleSmall)
@@ -79,7 +78,7 @@ fun Entry(game: Game, round: Int, index: Int, mode: EntryMode, busy: Boolean, sa
     val active = prior.active.toList()
     val quad = original as? Quad
     val win = original as? Win
-    var owner by remember { mutableStateOf(quad?.owner ?: win?.payer ?: -1) }
+    var owner by remember { mutableIntStateOf(quad?.owner ?: win?.payer ?: -1) }
     var kong by remember {
         mutableStateOf(
             quad?.kind ?: Kong.ADDED.takeIf { win?.finish == Finish.ROB })
@@ -87,8 +86,8 @@ fun Entry(game: Game, round: Int, index: Int, mode: EntryMode, busy: Boolean, sa
     var payer by remember { mutableIntStateOf(quad?.payer ?: -1) }
     var waived by remember { mutableStateOf(quad?.waived ?: false) }
     var chained by remember { mutableStateOf(quad?.chained ?: false) }
-    var robbed by remember { mutableStateOf<Boolean?>(if (original == null) null else win?.finish == Finish.ROB) }
-    var self by remember { mutableStateOf<Boolean?>(win?.let { it.payer == null }) }
+    var robbed by remember { mutableStateOf(if (original == null) null else win?.finish == Finish.ROB) }
+    var self by remember { mutableStateOf(win?.let { it.payer == null }) }
     var winners by remember { mutableStateOf(win?.winners ?: emptyMap()) }
     var finish by remember { mutableStateOf(win?.finish ?: Finish.NORMAL) }
     var lastTile by remember { mutableStateOf(win?.lastTile ?: false) }

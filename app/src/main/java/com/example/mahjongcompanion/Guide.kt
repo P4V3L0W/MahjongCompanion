@@ -247,8 +247,8 @@ private fun Tiles() {
 @Composable
 private fun Tile(suit: Int, rank: Int) {
     val digits = digits()
-    val jade = Color(0xFF176144);
-    val red = Color(0xFFAE3D2B);
+    val jade = Color(0xFF176144)
+    val red = Color(0xFFAE3D2B)
     val blue = Color(0xFF294A66)
     Surface(
         modifier = Modifier.size(49.dp, 66.dp),
@@ -312,7 +312,7 @@ private fun Tile(suit: Int, rank: Int) {
                         val center = Offset(
                             size.width * (col + 1) / (count + 1),
                             size.height * (row + .5f) / rows.size
-                        );
+                        )
                         val ink = listOf(jade, blue, red)[row % 3]
                         if (suit == 2) {
                             val radius =

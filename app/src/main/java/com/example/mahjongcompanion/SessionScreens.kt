@@ -6,7 +6,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
@@ -28,14 +30,15 @@ import java.util.Currency
 import java.util.Locale
 
 data class PlayerSuggestion(val name: String, val emoji: String)
+private val stringListSaver = listSaver<SnapshotStateList<String>, String>({ it.toList() }, { it.toMutableStateList() })
 private val emojiOptions = defaultEmojis + listOf("🐲", "🐱", "🐶", "🐰", "🐸", "🐵", "🦉", "🐙", "🦋", "🐝", "🌸", "🎋", "🍀", "🌙", "☀️", "🀄")
 private val currencies = linkedMapOf("" to R.string.no_currency, "EUR" to R.string.eur, "USD" to R.string.usd, "CNY" to R.string.cny)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun Settings(game: Game, history: List<PlayerSuggestion>, save: (Game)->Unit) {
     var title by rememberSaveable { mutableStateOf(game.title) }
-    var names by rememberSaveable { mutableStateOf(ArrayList(game.names)) }
-    var emojis by rememberSaveable { mutableStateOf(ArrayList(game.emojis)) }
+    val names = rememberSaveable(saver = stringListSaver) { game.names.toMutableStateList() }
+    val emojis = rememberSaveable(saver = stringListSaver) { game.emojis.toMutableStateList() }
     var focus by remember { mutableIntStateOf(-1) }
     var currency by rememberSaveable { mutableStateOf(game.currency) }
     var rate by rememberSaveable { mutableStateOf(game.rate.replace('.',',')) }
@@ -49,21 +52,21 @@ private val currencies = linkedMapOf("" to R.string.no_currency, "EUR" to R.stri
     }
     CardBox(tr(R.string.seats)) { seats.forEach { seat ->
         var picker by remember { mutableStateOf(false) }
-        OutlinedTextField(names[seat],{ value -> names=ArrayList(names).apply { set(seat,value.take(40)) } },Modifier.fillMaxWidth().onFocusChanged { if(it.isFocused) focus=seat },label={ Text(tr(winds[seat])) },singleLine=true,
+        OutlinedTextField(names[seat],{ value -> names[seat]=value.take(40) },Modifier.fillMaxWidth().onFocusChanged { if(it.isFocused) focus=seat },label={ Text(tr(winds[seat])) },singleLine=true,
             leadingIcon={ Box {
                 val description = tr(R.string.pick_emoji,tr(winds[seat]),emojis[seat])
                 IconButton({ picker=true },Modifier.semantics { contentDescription=description }) { Text(emojis[seat]) }
                 DropdownMenu(expanded=picker,onDismissRequest={picker=false}) {
                     emojiOptions.chunked(5).forEach { group -> Row { group.forEach { emoji ->
-                        IconButton({ emojis=ArrayList(emojis).apply { set(seat,emoji) }; picker=false }) { Text(emoji) }
+                        IconButton({ emojis[seat]=emoji; picker=false }) { Text(emoji) }
                     } } }
                 }
             } })
         if(focus==seat) {
             val matches=history.filter { it.name.startsWith(names[seat],true) && it.name !in names }.take(4)
             if(matches.isNotEmpty()) Choices(tr(R.string.played_before),matches.map { tr(R.string.player_name,it.emoji,it.name) },emptySet()) { pos ->
-                names=ArrayList(names).apply { set(seat,matches[pos].name) }
-                emojis=ArrayList(emojis).apply { set(seat,matches[pos].emoji) }
+                names[seat]=matches[pos].name
+                emojis[seat]=matches[pos].emoji
             }
         }
     } }
