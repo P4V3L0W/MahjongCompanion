@@ -16,7 +16,7 @@ import java.util.Locale
 @Composable fun Payment.reason() = reasons.map { it.localized() }.joinToString(tr(R.string.separator))
 @Composable fun Game.player(seat: Int) = tr(R.string.player_name, emojis.getOrElse(seat) { defaultEmojis[seat] }, names[seat].ifBlank { tr(winds[seat]) })
 @Composable fun Game.sessionTitle() = title.ifBlank { tr(R.string.unnamed_session) }
-fun dateOnly(time: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.GERMANY).format(Date(time))
+fun dateOnly(time: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM, Locale.getDefault()).format(Date(time))
 fun Context.localize(message: Message): String {
     val values = message.args.map { if(it is Message) localize(it) else it }.toTypedArray()
     return message.quantity?.let { resources.getQuantityString(message.resource, it, *values) } ?: getString(message.resource, *values)

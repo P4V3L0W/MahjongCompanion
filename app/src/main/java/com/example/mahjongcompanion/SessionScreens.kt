@@ -88,7 +88,7 @@ fun signed(points: Int) = if(points>0) "+$points" else points.toString()
 private fun Game.money(points: Int): String? {
     if(currency.isEmpty()) return null
     val unit = Currency.getInstance(currency)
-    return NumberFormat.getCurrencyInstance(Locale.GERMANY).apply {
+    return NumberFormat.getCurrencyInstance(Locale.getDefault()).apply {
         currency=unit; minimumFractionDigits=unit.defaultFractionDigits.coerceAtLeast(0); maximumFractionDigits=minimumFractionDigits
     }.format(rate.toBigDecimal()*points.toBigDecimal())
 }
