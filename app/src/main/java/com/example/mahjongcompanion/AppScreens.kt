@@ -118,7 +118,6 @@ import kotlinx.coroutines.launch
 }
 
 @Composable private fun HomeScreen(recent: SessionRecord.Valid?, count: Int, create: () -> Unit, resume: (String) -> Unit, history: () -> Unit) {
-    Text(tr(R.string.tagline), style = MaterialTheme.typography.bodyMedium)
     Button(create, Modifier.fillMaxWidth()) { Text(tr(R.string.new_session_button)) }
     recent?.let { Action(tr(R.string.resume_session, it.game.sessionTitle())) { resume(it.id) } }
     if (count > 0) Action(tr(R.string.history_count, count), history)
