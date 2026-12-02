@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mahjong Companion</string>
+    <string name="brand">血战到底 / CHENGDU MAHJONG</string>
+    <string name="home">Mahjong am Tisch</string>
+    <string name="tagline">Vier Plätze · Ein Punktezettel</string>
+    <string name="new_session">Neue Session</string>
+    <string name="new_session_button">＋ Neue Session</string>
+    <string name="history">Sessionverlauf</string>
+    <string name="history_count">Sessionverlauf (%1$d)</string>
+    <string name="resume_session">Weiterspielen · %1$s</string>
+    <string name="resume">Fortsetzen</string>
+    <string name="view_scores">Tabelle ansehen</string>
+    <string name="session">Session</string>
+    <string name="session_name">Sessionname</string>
+    <string name="unnamed_session">Unbenannte Session</string>
+    <string name="hand">Hand</string>
+    <string name="hand_number">Hand %1$d</string>
+    <string name="hand_player">Hand %1$d · %2$s</string>
+    <string name="entry">Eingabe</string>
+    <string name="scores">Punktetabelle</string>
+    <string name="settings">Einstellungen</string>
+    <string name="session_settings">Sessioneinstellungen</string>
+    <string name="menu">Menü</string>
+    <string name="back">Zurück</string>
+    <string name="reference">Am Tisch nachschlagen</string>
+    <string name="play_guide">So spielt ihr</string>
+    <string name="score_guide">So zählt ihr</string>
+    <string name="tiles">Steine</string>
+    <string name="load_error">Sessions konnten nicht geladen werden.</string>
+    <string name="save_error">Die Änderung konnte nicht gespeichert werden.</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="seats">Die vier Plätze</string>
+    <string name="played_before">Schon mitgespielt</string>
+    <string name="pick_emoji">Emoji für %1$s auswählen · %2$s</string>
+    <string name="player_name">%1$s %2$s</string>
+    <string name="scoring_limit">Wertung · maximal ×8</string>
+    <string name="money_optional">Optional: Geldwert für die ganze Session.</string>
+    <string name="currency">Währung</string>
+    <string name="no_currency">Keine</string>
+    <string name="eur">€</string>
+    <string name="usd">$</string>
+    <string name="cny">¥</string>
+    <string name="rate">Wert pro Punkt</string>
+    <string name="invalid_rate">Einen positiven Wert pro Punkt eingeben.</string>
+    <string name="save">Speichern</string>
+    <string name="score_hint">Zelle antippen für Zahlungen und Korrekturen.</string>
+    <string name="finished">Beendet</string>
+    <string name="empty_value">–</string>
+    <string name="separator">" · "</string>
+    <string name="total">Gesamt</string>
+    <string name="dealer_star">⭐</string>
+    <string name="hand_settled">Hand abgerechnet</string>
+    <string name="next_hand">Nächste Hand · Dealer %1$s</string>
+    <string name="undo">Letzten Eintrag rückgängig machen</string>
+    <string name="undo_title">Eintrag zurücknehmen?</string>
+    <string name="undo_message">Die letzte Buchung dieser Hand wird entfernt.</string>
+    <string name="undo_confirm">Zurücknehmen</string>
+    <string name="restart">Runde neu starten</string>
+    <string name="restart_title">Diese Runde verwerfen?</string>
+    <string name="restart_message">Alle Buchungen und Gewinne dieser Runde werden gelöscht. Dieselbe Runde beginnt mit demselben Dealer neu.</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="balance">Saldo: %1$s Punkte</string>
+    <string name="event_number">%1$d · %2$s</string>
+    <string name="no_seat_payment">Keine Zahlung für diesen Platz.</string>
+    <string name="payment_details">%1$s → %2$s: %3$d P\n%4$s</string>
+    <string name="correct_entry">Eintrag korrigieren</string>
+    <string name="east">Ost</string>
+    <string name="south">Süd</string>
+    <string name="west">West</string>
+    <string name="north">Nord</string>
+    <string name="basic">Grundhand</string>
+    <string name="triples">Nur Drillinge</string>
+    <string name="pairs">Sieben Paare</string>
+    <string name="hu">Hu</string>
+    <string name="kong">Kong</string>
+    <string name="wall">Mauer leer</string>
+    <string name="kong_hidden">Vier selbst gezogen</string>
+    <string name="kong_claim">Drei + fremder Abwurf</string>
+    <string name="kong_added">Offenen Pong ergänzt</string>
+    <string name="normal">Normal</string>
+    <string name="replacement">Ersatzstein nach Kong</string>
+    <string name="after_kong">Abwurf nach Kong</string>
+    <string name="rob">Kong-Raub</string>
+    <string name="not_ready">Nicht bereit</string>
+    <string name="ready">Gewinnbereit</string>
+    <string name="never_cleared">Fehlfarbe nie abgebaut</string>
+    <string name="violation">Fehlfarbe regelwidrig behalten</string>
+    <string name="invalid_hand">Handmerkmale widersprechen sich.</string>
+    <string name="root_count">%1$d Wurzel(n)</string>
+    <string name="entry_issue">Hand %1$d, Eintrag %2$d: %3$s</string>
+    <string name="round_not_closed">Hand %1$d wäre vor der nächsten Hand nicht beendet.</string>
+    <string name="round_closed">Die Hand ist bereits beendet.</string>
+    <string name="unknown_seat">Unbekannter Sitz</string>
+    <string name="seat_inactive">%1$s ist nicht mehr aktiv.</string>
+    <string name="invalid_chain">Die Kong-Kette passt nicht mehr.</string>
+    <string name="invalid_waiver">Nur ein ergänzter Pong kann wertlos sein.</string>
+    <string name="payer_missing">Zahler fehlt.</string>
+    <string name="own_discard">Kein eigener Abwurf möglich.</string>
+    <string name="winner_missing">Mindestens einen Gewinner wählen.</string>
+    <string name="invalid_winners">Gewinner und Zahler prüfen.</string>
+    <string name="invalid_replacement">Kein passender Kong vor dem Selbstzug.</string>
+    <string name="invalid_after_kong">Kein passender Kong vor dem Abwurf.</string>
+    <string name="rob_payer_missing">Kong-Raub braucht einen Zahler.</string>
+    <string name="self_draw_bonus">Selbstzug (+1)</string>
+    <string name="last_tile">Letzter Stein</string>
+    <string name="kong_transfer">Kong-Erlös nach Abwurf</string>
+    <string name="invalid_standing">Resthände passen nicht zu den aktiven Spielern.</string>
+    <string name="kong_refund">Kong zurück: nicht bereit</string>
+    <string name="kong_transfer_refund">Kong-Weitergabe zurück</string>
+    <string name="listening_hand">Hörende Hand</string>
+    <string name="hand_shape">Handform</string>
+    <string name="features">Merkmale</string>
+    <string name="pure">Nur eine Farbe</string>
+    <string name="hook">Einzelwarte</string>
+    <string name="roots">Wurzeln (vier gleiche Steine)</string>
+    <string name="kong_owner">Wer meldet Kong?</string>
+    <string name="kong_type">Welche Art?</string>
+    <string name="kong_payer">Wessen Abwurf?</string>
+    <string name="rob_question">Wird der vierte Stein geraubt?</string>
+    <string name="no">Nein</string>
+    <string name="rob_yes">Ja, Hu</string>
+    <string name="waiver_question">Hattest du den vierten Stein schon beim Pong auf der Hand?</string>
+    <string name="chain_question">Direkt an den vorigen Kong angeschlossen?</string>
+    <string name="yes">Ja</string>
+    <string name="how_won">Wie gewonnen?</string>
+    <string name="self_draw">Selbstzug</string>
+    <string name="discard">Abwurf</string>
+    <string name="who_discarded">Wer hat abgeworfen?</string>
+    <string name="who_won">Wer gewinnt?</string>
+    <string name="all_winners">Alle Gewinner dieses Steins</string>
+    <string name="timing">Zeitpunkt</string>
+    <string name="last_tile_question">Letzter Stein der Mauer?</string>
+    <string name="wall_prompt">Nach dem letzten Abwurf: Resthände aufdecken. Für jede Person eine Antwort wählen.</string>
+    <string name="standing">Resthand</string>
+    <string name="best_hand">Beste mögliche Gewinnhand - %1$d Fan</string>
+    <string name="hand_fan_title">%1$s - %2$d Fan</string>
+    <string name="never_cleared_help">Trotz korrekter Abwürfe ist noch ein Stein der Fehlfarbe übrig. Du giltst als nicht gewinnbereit und bekommst keine Zusatzstrafe.</string>
+    <string name="violation_help">Du giltst als nicht gewinnbereit. Für den Regelbruch zieht die App dir %1$d Punkte ab. Andere Spieler erhalten davon nichts.</string>
+    <string name="missing_suit_penalty">Strafabzug: Fehlfarbe regelwidrig behalten</string>
+    <string name="deduction_details">%1$s: %2$s P\n%3$s</string>
+    <string name="book">Buchen</string>
+    <string name="guide_setup">Aufbau</string>
+    <string name="guide_setup_text">Mischt die Steine verdeckt und bildet vier Mauern. Jeweils zwei bestehend aus 14 und zwei aus 13 Paaren. Schiebt die Mauern diagonal vor euch.</string>
+    <string name="guide_seat_diagram">West       ↺       Ost</string>
+    <string name="guide_dice">Würfeln</string>
+    <string name="guide_dice_text">"Werft beide Würfel und addiert sie zusammen. Fangt beim Dealer mit 1 an und zählt so lange gegen den Uhrzeigersinn, bis ihr bei der Summe angekommen seid. Zählt bei dieser Mauer von links nach rechts zu viele Stapel, wie der kleine Würfel anzeigt. Fangt mit den nächsten zwei Stapeln an zu ziehen. "</string>
+    <string name="guide_dice_example">⚁  +  ⚃   =   6  →  rechter Nachbar des Dealers · 2 Stapel überspringen</string>
+    <string name="guide_deal">ZIehen</string>
+    <string name="guide_deal_text">Zieht jeweils zwei Paare im Uhrzeigersinn von der Mauer. Der Dealer startet, danach zieht ihr gegen den Uhrzeigersinn. Wenn ihr dreimal vier Steine gezogen habt, zieht ihr noch einen einzelnen. Der Dealer zieht als letzter noch einen Stein, sodass alle 13 und der Dealer 14 haben.</string>
+    <string name="guide_missing_suit">Farbe abwerfen</string>
+    <string name="guide_missing_suit_text">Jeder Spieler muss sich für eine Farbe auf seiner Hand entscheiden, die er verbannt. Solange ihr Steine dieser Farbe auf der Hand habt, müsst ihr sie zuerst abwerfen. Legt einen Stein dieser Farbe verdeckt vor euch und dreht diesen um, wenn ihr euren ersten Stein ablegen würdet. Ihr dürft die verbannte Farbe nicht ändern.</string>
+    <string name="guide_end">Ende der Runde</string>
+    <string name="guide_end_text">Das Spiel geht so lange bis entweder alle außer ein Spieler gewinnen (Hu) oder wenn die Mauer leer ist. Nach einem Hu setzt der Spieler bis zum Ende der Runde aus, beteiligt sich aber auch nicht mehr an der Zahlung an andere, noch aktive Spieler.</string>
+    <string name="guide_pong_kong">Pong &amp; Kong</string>
+    <string name="guide_pong_kong_text">Ein Pong bringt keine Punkte. Nehmt ihr dafür einen Abwurf, legt ihr den Pong offen aus. Erweitern dürft ihr ihn nur mit einem selbst gezogenen vierten Stein. Habt ihr drei gleiche Steine verdeckt auf der Hand, dürft ihr einen Abwurf zum Kong nehmen. Kong-Punkte werden sofort gebucht.</string>
+    <string name="guide_action">Aktion</string>
+    <string name="guide_payer">Wer zahlt?</string>
+    <string name="guide_points">Punkte</string>
+    <string name="guide_pong_row">Pong (3 gleiche)</string>
+    <string name="guide_no_payer">Niemand</string>
+    <string name="guide_added_row">Pong nach Ziehen erweitern</string>
+    <string name="guide_claim_row">Kong mit Abwurf</string>
+    <string name="guide_hidden_row">Verdeckter Kong (4 eigene)</string>
+    <string name="guide_active_payers">Aktive Gegner</string>
+    <string name="guide_discard_payer">Abwerfender</string>
+    <string name="guide_each">je %1$d</string>
+    <string name="guide_kong_example">Beispiel: A wirft einen Stein ab. B hat drei gleiche Steine verdeckt auf der Hand und bildet damit einen Kong. A zahlt B 2 Punkte.</string>
+    <string name="guide_hu_payments">Gewinnzahlungen (Hu)</string>
+    <string name="guide_hu_discard">Abwurf: Nur der Abwerfende zahlt 2^Fan^ Punkte pro Gewinner.</string>
+    <string name="guide_hu_self_draw">Selbstzug: Jeder aktive Gegner zahlt 2^Fan^ + 1 Punkte.</string>
+    <string name="guide_hu_cap">Für den Grundwert zählen höchstens 3 Fan (8 Punkte). Der Selbstziehbonus kommt danach hinzu.</string>
+    <string name="guide_fan">Fan</string>
+    <string name="guide_discard_column">Abwurf</string>
+    <string name="guide_self_draw_column">Selbstzug</string>
+    <string name="guide_hu_example">Beispiel: Selbstzug mit 2 Fan: 2^2^ + 1 = 5 Punkte pro aktivem Gegner.</string>
+    <string name="guide_fan_hands">Besondere Hände (Fan)</string>
+    <string name="guide_fan_text">Addiert alle passenden Fan und berechnet daraus den Grundwert.</string>
+    <string name="guide_combination">Kombination oder Situation</string>
+    <string name="guide_fan_root">Vier gleiche Steine (auch ein Kong), je Satz</string>
+    <string name="guide_fan_triples">Nur Pongs oder Kongs und ein Paar</string>
+    <string name="guide_fan_hook">Einzelwarte: Nur der Stein zum Paar fehlt</string>
+    <string name="guide_fan_pure">Alle Steine einer Farbe</string>
+    <string name="guide_fan_pairs">Sieben Paare (verdeckt)</string>
+    <string name="guide_fan_replacement">Hu mit Ersatzstein nach eigenem Kong</string>
+    <string name="guide_fan_after">Hu mit Abwurf direkt nach fremdem Kong</string>
+    <string name="guide_fan_rob">Hu durch Raub einer Kong-Erweiterung</string>
+    <string name="guide_fan_last">Hu mit dem letzten Mauerstein oder dessen Abwurf</string>
+    <string name="guide_fan_delta">+%1$d</string>
+    <string name="guide_fan_example">Beispiel: Ein Kong (+1) und ein Pong, dessen vierter Stein in einer Folge liegt (+1), ergeben zusammen 2 Fan für die beiden Vierersätze.</string>
+    <string name="guide_settlement">Sonderfälle &amp; Abrechnung</string>
+    <string name="guide_last_heading">Letzter Stein</string>
+    <string name="guide_last_text">Auch mit dem letzten Abwurf ist ein Hu möglich (+1 Fan). Mehrere Spieler dürfen mit demselben Abwurf gewinnen. Nur der Abwerfende zahlt.</string>
+    <string name="guide_kong_refund_heading">Kong-Punkte</string>
+    <string name="guide_after_kong_text">Führt der Abwurf direkt nach einem Kong zum Hu, gehen die Kong-Erlöse an die Gewinner. Bei mehreren Gewinnern wird jeder Anteil auf ganze Punkte aufgerundet. Die Differenz trägt der Abwerfende.</string>
+    <string name="guide_wall_heading">Mauer leer</string>
+    <string name="guide_wall_text">Wer noch nicht gewonnen hat und nicht gewinnbereit ist, zahlt jedem gewinnbereiten Spieler den Wert seiner besten möglichen Hand ohne Selbstziehbonus. Nicht gewinnbereite Spieler erstatten ihre Kong-Einnahmen; zugehörige Weitergaben werden rückgängig gemacht. Gewinnbereit heißt: Ein passender Stein fehlt zum Hu.</string>
+    <string name="guide_source">Regelgrundlage: T/TFMJ 01–2024 · Einzelspiel · Abschnitte 3, 7–10 und 11.2.10.</string>
+    <string name="guide_traditional_character">萬</string>
+    <string name="tile_digits">一二三四五六七八九</string>
+    <string name="guide_tile_suit">%1$s · %2$s</string>
+    <string name="guide_tile_chinese">%1$s%2$s</string>
+    <string name="guide_tile_pinyin">%1$s %2$s</string>
+    <string name="tile_yi_tone_change">yí</string>
+    <string-array name="tile_rank_pinyin">
+        <item>yī</item>
+        <item>èr</item>
+        <item>sān</item>
+        <item>sì</item>
+        <item>wǔ</item>
+        <item>liù</item>
+        <item>qī</item>
+        <item>bā</item>
+        <item>jiǔ</item>
+    </string-array>
+    <string-array name="tile_suit_pinyin">
+        <item>wàn</item>
+        <item>tiáo</item>
+        <item>tǒng</item>
+    </string-array>
+    <string-array name="tile_suit_names">
+        <item>Zeichen</item>
+        <item>Bambus</item>
+        <item>Kreise</item>
+    </string-array>
+    <string-array name="tile_suit_characters">
+        <item>万</item>
+        <item>条</item>
+        <item>筒</item>
+    </string-array>
+    <string name="glossary">Glossar</string>
+    <string name="glossary_chinese">Chinesisch</string>
+    <string name="glossary_pinyin">Pinyin</string>
+    <string name="glossary_german">Deutsch</string>
+    <string name="glossary_game">Spiel &amp; Aufbau</string>
+    <string name="glossary_tiles">Steine</string>
+    <string name="glossary_missing_suit">Fehlfarbe</string>
+    <string name="glossary_melds">Pong &amp; Kong</string>
+    <string name="glossary_winning">Gewinnen</string>
+    <string name="glossary_fan">Fan &amp; besondere Hände</string>
+    <string name="glossary_settlement">Abrechnung</string>
+    <!-- Each term uses four items: Chinese, Pinyin, German term, German meaning. -->
+    <string-array name="glossary_game_terms">
+        <item>血战到底</item><item>xuèzhàn dàodǐ</item><item>Blutkampf bis zum Ende</item>
+        <item>Chengdu-Mahjong: Nach einem Hu spielen die übrigen Spieler weiter, bis nur noch einer übrig ist oder die Mauer leer ist.</item>
+        <item>庄家</item><item>zhuāngjiā</item><item>Dealer</item>
+        <item>Startet die Hand mit 14 Steinen und wirft zuerst ab.</item>
+        <item>牌墙</item><item>páiqiáng</item><item>Mauer</item>
+        <item>Die gestapelten Steine, von denen alle Spieler ziehen.</item>
+        <item>骰子</item><item>shǎizi</item><item>Würfel</item>
+        <item>Zwei Würfel bestimmen, an welcher Mauer und welchem Stapel gezogen wird.</item>
+        <item>东 南 西 北</item><item>dōng nán xī běi</item><item>Ost, Süd, West, Nord</item>
+        <item>Die vier Sitzplätze am Tisch.</item>
+        <item>一局</item><item>yì jú</item><item>Hand</item>
+        <item>Ein Spiel vom Ziehen der Steine bis zur Abrechnung.</item>
+    </string-array>
+    <string-array name="glossary_tile_terms">
+        <item>万</item><item>wàn</item><item>Zeichen</item>
+        <item>Farbe mit den Schriftzeichen 一 bis 九 und 萬.</item>
+        <item>条</item><item>tiáo</item><item>Bambus</item>
+        <item>Farbe mit Bambusstäben. Die Eins zeigt einen Vogel.</item>
+        <item>幺鸡</item><item>yāojī</item><item>Bambus-Eins</item>
+        <item>Spitzname der Bambus-Eins: „kleines Huhn“.</item>
+        <item>筒</item><item>tǒng</item><item>Kreise</item>
+        <item>Farbe mit runden Münzen.</item>
+        <item>门</item><item>mén</item><item>Farbe</item>
+        <item>Eine der drei Farben Zeichen, Bambus oder Kreise.</item>
+    </string-array>
+    <string-array name="glossary_missing_suit_terms">
+        <item>定缺</item><item>dìngquē</item><item>Fehlfarbe festlegen</item>
+        <item>Vor dem ersten Abwurf wählt jeder eine Farbe, die er ablegen muss.</item>
+        <item>缺一门</item><item>quē yì mén</item><item>Eine Farbe fehlt</item>
+        <item>Zum Hu darf die Hand nur noch zwei Farben enthalten.</item>
+        <item>花猪</item><item>huāzhū</item><item>Gefleckte Sau</item>
+        <item>Spieler, der am Ende noch Steine der Fehlfarbe hat. Gilt als nicht gewinnbereit.</item>
+    </string-array>
+    <string-array name="glossary_meld_terms">
+        <item>碰</item><item>pèng</item><item>Pong</item>
+        <item>Drei gleiche Steine mit einem fremden Abwurf. Bringt keine Punkte.</item>
+        <item>杠</item><item>gàng</item><item>Kong</item>
+        <item>Vier gleiche Steine. Die Punkte werden sofort gebucht.</item>
+        <item>暗杠</item><item>àngàng</item><item>Verdeckter Kong</item>
+        <item>Alle vier Steine selbst gezogen. Jeder aktive Gegner zahlt.</item>
+        <item>直杠</item><item>zhígàng</item><item>Kong mit Abwurf</item>
+        <item>Drei verdeckte Steine plus fremder Abwurf. Der Abwerfende zahlt.</item>
+        <item>补杠</item><item>bǔgàng</item><item>Pong erweitern</item>
+        <item>Ein offener Pong wird mit dem selbst gezogenen vierten Stein ergänzt.</item>
+        <item>刮风下雨</item><item>guāfēng xiàyǔ</item><item>Wind und Regen</item>
+        <item>Sammelbegriff für Kong-Zahlungen: Offene Kongs sind Wind, verdeckte Regen.</item>
+    </string-array>
+    <string-array name="glossary_winning_terms">
+        <item>胡</item><item>hú</item><item>Hu</item>
+        <item>Gewinnen mit vier Sätzen und einem Paar oder mit sieben Paaren.</item>
+        <item>自摸</item><item>zìmō</item><item>Selbstzug</item>
+        <item>Der Gewinnstein wird selbst gezogen. Jeder aktive Gegner zahlt.</item>
+        <item>点炮</item><item>diǎnpào</item><item>Abwurf zum Hu</item>
+        <item>Wer den Gewinnstein abwirft, zahlt allein.</item>
+        <item>一炮多响</item><item>yí pào duō xiǎng</item><item>Mehrere Gewinner</item>
+        <item>Mehrere Spieler gewinnen mit demselben Abwurf.</item>
+        <item>听牌</item><item>tīngpái</item><item>Gewinnbereit</item>
+        <item>Ein passender Stein fehlt zum Hu.</item>
+        <item>流局</item><item>liújú</item><item>Mauer leer</item>
+        <item>Die Mauer ist leer, bevor die Hand entschieden ist.</item>
+        <item>查叫</item><item>chájiào</item><item>Gewinnbereitschaft prüfen</item>
+        <item>Bei leerer Mauer zahlen nicht gewinnbereite Spieler an gewinnbereite.</item>
+    </string-array>
+    <string-array name="glossary_fan_terms">
+        <item>番</item><item>fān</item><item>Fan</item>
+        <item>Wertungspunkt einer Hand. Der Grundwert ist 2 hoch Fan.</item>
+        <item>平胡</item><item>pínghú</item><item>Grundhand</item>
+        <item>Hu ohne besondere Merkmale: 0 Fan.</item>
+        <item>根</item><item>gēn</item><item>Wurzel</item>
+        <item>Vier gleiche Steine in der Hand, auch als Kong: je +1 Fan.</item>
+        <item>对对胡</item><item>duìduì hú</item><item>Nur Drillinge</item>
+        <item>Nur Pongs oder Kongs und ein Paar: +1 Fan.</item>
+        <item>金钩钓</item><item>jīngōu diào</item><item>Einzelwarte</item>
+        <item>„Am goldenen Haken angeln“: Nur der Stein zum Paar fehlt: +1 Fan.</item>
+        <item>清一色</item><item>qīngyísè</item><item>Eine Farbe</item>
+        <item>Alle Steine aus einer Farbe: +2 Fan.</item>
+        <item>七对</item><item>qīduì</item><item>Sieben Paare</item>
+        <item>Verdeckte Hand aus sieben Paaren: +2 Fan.</item>
+        <item>杠上开花</item><item>gàngshàng kāihuā</item><item>Blüte auf dem Kong</item>
+        <item>Hu mit dem Ersatzstein nach eigenem Kong: +1 Fan.</item>
+        <item>杠上炮</item><item>gàngshàng pào</item><item>Kanone auf dem Kong</item>
+        <item>Hu mit dem Abwurf direkt nach fremdem Kong: +1 Fan.</item>
+        <item>抢杠胡</item><item>qiǎnggàng hú</item><item>Kong-Raub</item>
+        <item>Hu mit dem Stein, mit dem ein anderer seinen Pong erweitert: +1 Fan.</item>
+        <item>海底捞月</item><item>hǎidǐ lāoyuè</item><item>Mond vom Meeresgrund</item>
+        <item>Hu mit dem letzten Stein der Mauer: +1 Fan.</item>
+        <item>海底炮</item><item>hǎidǐ pào</item><item>Kanone vom Meeresgrund</item>
+        <item>Hu mit dem Abwurf des letzten Mauersteins: +1 Fan.</item>
+    </string-array>
+    <string-array name="glossary_settlement_terms">
+        <item>封顶</item><item>fēngdǐng</item><item>Obergrenze</item>
+        <item>Für den Grundwert zählen höchstens 3 Fan (8 Punkte).</item>
+        <item>呼叫转移</item><item>hūjiào zhuǎnyí</item><item>Kong-Weitergabe</item>
+        <item>Führt der Abwurf nach einem Kong zum Hu, gehen die Kong-Erlöse an die Gewinner.</item>
+        <item>退税</item><item>tuìshuì</item><item>Kong zurück</item>
+        <item>Wer bei leerer Mauer nicht gewinnbereit ist, gibt seine Kong-Einnahmen zurück.</item>
+    </string-array>
+</resources>
