@@ -1,5 +1,6 @@
 package com.example.mahjongcompanion
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 val seats = (0..3).toList()
@@ -22,9 +23,10 @@ enum class Rest(val label: Int) { NOT_READY(R.string.not_ready), READY(R.string.
 }
 @Serializable data class Standing(val state: Rest, val hand: Hand = Hand())
 @Serializable sealed interface Event
-@Serializable data class Quad(val owner: Int, val kind: Kong, val payer: Int? = null, val waived: Boolean = false, val chained: Boolean = false): Event
-@Serializable data class Win(val payer: Int?, val winners: Map<Int, Hand>, val finish: Finish = Finish.NORMAL, val lastTile: Boolean = false): Event
-@Serializable data class Wall(val standing: Map<Int, Standing>): Event
+// Serial names are persisted in saved sessions; never change them.
+@Serializable @SerialName("com.example.mahjongcompanion.Quad") data class Quad(val owner: Int, val kind: Kong, val payer: Int? = null, val waived: Boolean = false, val chained: Boolean = false): Event
+@Serializable @SerialName("com.example.mahjongcompanion.Win") data class Win(val payer: Int?, val winners: Map<Int, Hand>, val finish: Finish = Finish.NORMAL, val lastTile: Boolean = false): Event
+@Serializable @SerialName("com.example.mahjongcompanion.Wall") data class Wall(val standing: Map<Int, Standing>): Event
 @Serializable data class Game(val names: List<String> = List(4){""}, val currency: String = "", val rate: String = "", val rounds: List<List<Event>> = listOf(emptyList()), val title: String = "", val emojis: List<String> = defaultEmojis, val createdAt: Long = 0) {
     fun restartRound() = copy(rounds = rounds.dropLast(1) + listOf(emptyList()))
     fun edit(round: Int, index: Int, event: Event): Game {

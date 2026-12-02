@@ -8,8 +8,9 @@ import kotlinx.serialization.json.Json
 @Dao interface SessionDao {
     @Query("SELECT * FROM SessionRow ORDER BY touched DESC") suspend fun list(): List<SessionRow>
     @Upsert suspend fun save(row: SessionRow)
+    @Query("DELETE FROM SessionRow WHERE id = :id") suspend fun delete(id: String)
 }
-@Database(entities = [SessionRow::class], version = 1, exportSchema = false)
+@Database(entities = [SessionRow::class], version = 1, exportSchema = true)
 abstract class Store: RoomDatabase() {
     abstract fun sessions(): SessionDao
     companion object {
@@ -19,9 +20,13 @@ abstract class Store: RoomDatabase() {
         }
     }
 }
-fun SessionRow.game(): Game = Json.decodeFromString<Game>(payload).let { game ->
+
+/** Tolerates fields written by newer app versions so older installs can still read them. */
+val sessionJson = Json { ignoreUnknownKeys = true }
+
+fun SessionRow.game(): Game = sessionJson.decodeFromString<Game>(payload).let { game ->
     if (game.createdAt == 0L) game.copy(createdAt = touched) else game
 }
 fun Game.row(id: String, now: Long = System.currentTimeMillis()) = SessionRow(
-    id, now, Json.encodeToString(if (createdAt == 0L) copy(createdAt = now) else this)
+    id, now, sessionJson.encodeToString(if (createdAt == 0L) copy(createdAt = now) else this)
 )
