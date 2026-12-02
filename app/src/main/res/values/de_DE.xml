@@ -29,6 +29,13 @@
     <string name="tiles">Steine</string>
     <string name="load_error">Sessions konnten nicht geladen werden.</string>
     <string name="save_error">Die Änderung konnte nicht gespeichert werden.</string>
+    <string name="delete_error">Die Session konnte nicht gelöscht werden.</string>
+    <string name="damaged_session">Beschädigte Session</string>
+    <string name="damaged_session_help">Diese Session kann nicht mehr gelesen werden und lässt sich nur löschen.</string>
+    <string name="delete_session">Session löschen</string>
+    <string name="delete_title">Session löschen?</string>
+    <string name="delete_message">Die beschädigte Session wird endgültig entfernt.</string>
+    <string name="delete_confirm">Löschen</string>
     <string name="retry">Erneut versuchen</string>
     <string name="seats">Die vier Plätze</string>
     <string name="played_before">Schon mitgespielt</string>

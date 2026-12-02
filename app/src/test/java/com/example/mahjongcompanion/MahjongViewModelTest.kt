@@ -85,6 +85,27 @@ class MahjongViewModelTest {
         assertEquals(Screen.HOME, model.state.value.nav.screen)
     }
 
+    @Test fun damagedSessionCanBeDeleted() {
+        val repo = FakeRepo(listOf(stored, SessionRecord.Damaged("b", 1)))
+        val model = MahjongViewModel(repo, SavedStateHandle())
+        model.askDelete("b")
+        assertEquals(Confirmation.DELETE, model.state.value.nav.confirmation)
+        model.confirm()
+        assertEquals(listOf("b"), repo.deleted)
+        assertEquals(listOf("a"), model.state.value.sessions.map { it.id })
+        assertNull(model.state.value.nav.confirmation)
+    }
+
+    @Test fun deleteFailureKeepsSession() {
+        val repo = FakeRepo(listOf(SessionRecord.Damaged("b", 1))).apply { failSave = true }
+        val model = MahjongViewModel(repo, SavedStateHandle())
+        model.askDelete("b")
+        model.confirm()
+        assertEquals(R.string.delete_error, model.state.value.error?.resource)
+        assertEquals(1, model.state.value.sessions.size)
+        assertFalse(model.state.value.busy)
+    }
+
     @Test fun navigationSurvivesRecreation() {
         val handle = SavedStateHandle()
         val repo = FakeRepo(listOf(stored))

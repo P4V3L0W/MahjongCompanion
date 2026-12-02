@@ -11,7 +11,7 @@ val guides = listOf(Screen.PLAY_GUIDE, Screen.SCORE_GUIDE, Screen.TILES, Screen.
 /** Screens that only make sense with a valid selected session. */
 val sessionScreens = setOf(Screen.TABLE, Screen.ENTRY, Screen.SCORES, Screen.CELL, Screen.SETTINGS)
 
-enum class Confirmation { UNDO, RESTART }
+enum class Confirmation { UNDO, RESTART, DELETE }
 
 /** Navigation state; kept in SavedStateHandle so it survives process death. */
 data class Nav(
@@ -24,7 +24,8 @@ data class Nav(
     val origin: Screen = Screen.TABLE,
     val guideOrigin: Screen = Screen.HOME,
     val scoreOrigin: Screen = Screen.TABLE,
-    val confirmation: Confirmation? = null
+    val confirmation: Confirmation? = null,
+    val pendingDelete: String = ""
 ) : Serializable {
     fun back() = copy(screen = when (screen) {
         Screen.ENTRY -> origin

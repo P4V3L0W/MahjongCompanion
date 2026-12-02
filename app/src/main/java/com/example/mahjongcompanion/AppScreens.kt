@@ -106,7 +106,7 @@ import kotlinx.coroutines.launch
         !state.loaded || state.busy -> CircularProgressIndicator()
         else -> when (nav.screen) {
             Screen.HOME -> HomeScreen(state.recent, state.sessions.size, { model.show(Screen.NEW) }, { model.open(it) }) { model.show(Screen.HISTORY) }
-            Screen.HISTORY -> HistoryScreen(state.sessions, model::open)
+            Screen.HISTORY -> HistoryScreen(state.sessions, model::open, model::askDelete)
             Screen.NEW, Screen.SETTINGS -> Settings(if (nav.screen == Screen.NEW) Game() else state.game, state.suggestions, model::saveSettings)
             Screen.TABLE -> TableScreen(state.game, state.book, model::openEntry, model::nextHand, model::ask)
             Screen.ENTRY -> Entry(state.game, nav.round, nav.index, nav.mode, model::submitEntry)
@@ -124,9 +124,13 @@ import kotlinx.coroutines.launch
     if (count > 0) Action(tr(R.string.history_count, count), history)
 }
 
-@Composable private fun HistoryScreen(sessions: List<SessionRecord>, open: (String, Screen) -> Unit) {
-    sessions.filterIsInstance<SessionRecord.Valid>().forEach { record ->
-        CardBox(record.game.sessionTitle()) {
+@Composable private fun HistoryScreen(sessions: List<SessionRecord>, open: (String, Screen) -> Unit, delete: (String) -> Unit) {
+    sessions.forEach { record ->
+        if (record is SessionRecord.Damaged) CardBox(tr(R.string.damaged_session)) {
+            Text(dateOnly(record.touched))
+            Text(tr(R.string.damaged_session_help), style = MaterialTheme.typography.bodySmall)
+            TextButton({ delete(record.id) }) { Text(tr(R.string.delete_session), color = MaterialTheme.colorScheme.error) }
+        } else if (record is SessionRecord.Valid) CardBox(record.game.sessionTitle()) {
             Text(dateOnly(record.game.createdAt))
             Text(seats.map { record.game.player(it) }.joinToString(tr(R.string.separator)))
             Action(tr(R.string.resume)) { open(record.id, Screen.TABLE) }
@@ -171,12 +175,16 @@ import kotlinx.coroutines.launch
 }
 
 @Composable private fun ConfirmationDialog(choice: Confirmation, confirm: () -> Unit, dismiss: () -> Unit) {
-    val restart = choice == Confirmation.RESTART
+    val (title, message, action) = when (choice) {
+        Confirmation.UNDO -> Triple(R.string.undo_title, R.string.undo_message, R.string.undo_confirm)
+        Confirmation.RESTART -> Triple(R.string.restart_title, R.string.restart_message, R.string.restart)
+        Confirmation.DELETE -> Triple(R.string.delete_title, R.string.delete_message, R.string.delete_confirm)
+    }
     AlertDialog(
         onDismissRequest = dismiss,
-        title = { Text(tr(if (restart) R.string.restart_title else R.string.undo_title)) },
-        text = { Text(tr(if (restart) R.string.restart_message else R.string.undo_message)) },
-        confirmButton = { TextButton(confirm) { Text(tr(if (restart) R.string.restart else R.string.undo_confirm)) } },
+        title = { Text(tr(title)) },
+        text = { Text(tr(message)) },
+        confirmButton = { TextButton(confirm) { Text(tr(action)) } },
         dismissButton = { TextButton(dismiss) { Text(tr(R.string.cancel)) } }
     )
 }

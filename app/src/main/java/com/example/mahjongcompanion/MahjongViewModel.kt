@@ -74,7 +74,8 @@ class MahjongViewModel(private val repo: SessionRepository, private val handle: 
     fun inspect(round: Int, seat: Int) = navigate { copy(round = round, seat = seat, screen = Screen.CELL) }
     fun openEntry(round: Int, index: Int, mode: EntryMode) = navigate { copy(round = round, index = index, mode = mode, origin = screen, screen = Screen.ENTRY) }
     fun ask(choice: Confirmation) = navigate { copy(confirmation = choice) }
-    fun dismiss() = navigate { copy(confirmation = null) }
+    fun askDelete(id: String) = navigate { copy(confirmation = Confirmation.DELETE, pendingDelete = id) }
+    fun dismiss() = navigate { copy(confirmation = null, pendingDelete = "") }
 
     fun saveSettings(game: Game) {
         val nav = state.value.nav
@@ -101,6 +102,24 @@ class MahjongViewModel(private val repo: SessionRepository, private val handle: 
         when (choice) {
             Confirmation.UNDO -> commit(game.copy(rounds = game.rounds.dropLast(1) + listOf(game.rounds.last().dropLast(1))), Screen.TABLE)
             Confirmation.RESTART -> commit(game.restartRound(), Screen.TABLE)
+            Confirmation.DELETE -> delete(current.nav.pendingDelete)
+        }
+    }
+
+    private fun delete(id: String) {
+        if (state.value.busy || id.isEmpty()) return
+        update { it.copy(busy = true) }
+        viewModelScope.launch {
+            try {
+                repo.delete(id)
+                update { s -> s.withSessions(s.sessions.filterNot { it.id == id }).ensureSelection() }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                update { it.copy(error = Message(R.string.delete_error)) }
+            } finally {
+                update { it.copy(busy = false) }
+            }
         }
     }
 
